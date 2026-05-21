@@ -1,0 +1,48 @@
+(defwindow bdg
+  :monitor 0
+  :geometry (geometry :x "0%"
+                      :y "0%"
+                      :width "100%"
+                      :height "36px"
+                      :anchor "top center")
+  :stacking "fg"
+  :reserve (struts :distance "36px" :side "top")
+  :windowtype "dock"
+  :wm-ignore false
+  (bar-layout))
+
+(defwidget bar-layout []
+  (centerbox :orientation "horizontal"
+    (left-stuff)
+    (center-stuff)
+    (right-stuff)))
+
+
+(defwidget left-stuff []
+  (box :class "left-bar" :halign "start" :space-evenly false
+    (label :class "logo" :text ""))) 
+
+(defwidget center-stuff []
+  (box :class "center-bar" :halign "center" :space-evenly false :spacing 15
+    (label :class "sys-cpu"  :text " ${cpu-usage}%")
+    (label :class "sys-ram"  :text " ${EWW_RAM.used_mem_perc}%")
+    (label :class "sys-temp" :text " ${EWW_TEMPS.temperature}°C")
+    (label :class "sys-disk" :text "💾 ${EWW_DISK["/"].used}")))
+
+
+(defwidget right-stuff []
+  (box :class "right-bar" :halign "end" :space-evenly false :spacing 15
+    (label :class "stat-bat"  :text "  ${battery-capacity}%")
+    (label :class "stat-net"  :text "  ${net-status}")
+    (label :class "stat-vol"  :text "  ${volume}%")
+    (label :class "stat-time" :text "  ${time}")))
+
+
+(defpoll cpu-usage :interval "2s" "top -bn1 | grep 'Cpu(s)' | sed 's/.*, *\\([0-9.]*\\)%* id.*/\\1/' | awk '{print int(100 - $1)}'")
+(defpoll ram-usage :interval "5s" "free -m | awk '/Mem:/ {print int($3/$2 * 100)}'")
+(defpoll temp-stat :interval "5s" "sensors | grep -E '(Core 0|Tdeg|Edge)' | head -1 | awk '{print $2}' | tr -d '+°C'")
+(defpoll disk-usage :interval "1m" "df -h / | awk 'NR==2 {print $5}'")
+(defpoll battery-capacity :interval "15s" "cat /sys/class/power_supply/BAT0/capacity")
+(defpoll net-status :interval "10s" "nmcli -t -f DEVICE,STATE dev | grep -w 'connected' | head -1 | cut -d: -f1 || echo 'Offline'")
+(defpoll volume :interval "1s" "amixer get Master | grep -oE '[0-9]+%' | head -1 | tr -d '%'")
+(defpoll time :interval "1s" "date '+%H:%M'")

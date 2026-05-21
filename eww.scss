@@ -1,0 +1,68 @@
+* {
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 14px;
+}
+
+.bar-layout {
+  background-color: #1e1e1e;
+
+
+
+  color: #f8f8f2;
+  padding: 0px 20px;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.left-bar {
+  .logo {
+    font-size: 20px;
+    color: #51afef;
+    padding-right: 10px;
+  }
+}
+
+.center-bar {
+  label {
+    padding: 0 5px;
+  }
+
+  .sys-cpu {
+    color: #ff6c6b;
+  }
+
+  .sys-ram {
+    color: #98be65;
+  }
+
+  .sys-temp {
+    color: #da8548;
+  }
+
+  .sys-disk {
+    color: #a9a1e1;
+  }
+}
+
+.right-bar {
+  label {
+    padding: 0 3px;
+  }
+
+  .stat-bat {
+    color: #98be65;
+  }
+
+  .stat-net {
+    color: #46d9ff;
+  }
+
+  .stat-vol {
+    color: #c678dd;
+  }
+
+  .stat-time {
+    color: #bbc2cf;
+    font-weight: bold;
+  }
+}
